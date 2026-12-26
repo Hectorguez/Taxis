@@ -93,17 +93,16 @@ const getSheetDataPiquera = ({ sheetID, sheetName, query, callback }) => {
   function responseToObjects(res) {
     // credit to Laurence Svekis https://www.udemy.com/course/sheet-data-ajax/
     const jsData = JSON.parse(res.substring(47).slice(0, -2));
-    let data = [];
-    for (let tmp = 0; tmp < jsData.table.rows.length; tmp++) {
-      let object = {};
-      for (let index = 0; index < jsData.table.rows[tmp].c.length; index++) {
-        if (index == 2 && jsData.table.rows[tmp].c[index] != null) {
-          object["Licencia"] = jsData.table.rows[tmp].c[2].v;
-          object["Total"] = jsData.table.rows[tmp].c[3].v;
-          data.push(object);
-          break;
-        }
-      }
+    const data = [];
+    for (const row of jsData.table.rows) {
+      const licencia = String(row?.c?.[2]?.v ?? "").trim();
+      const posicion = row?.c?.[3]?.v;
+      if (!licencia || licencia.toUpperCase() === "PENDIENTE") continue;
+      // El cero es una posición válida.
+      if (posicion == null || String(posicion).trim() === "") continue;
+      if (!Number.isFinite(Number(posicion))) continue;
+
+      data.push({ Licencia: licencia, Total: posicion });
     }
     return data;
   }
