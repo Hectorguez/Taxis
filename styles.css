@@ -198,6 +198,69 @@ td.viaje.active {
     background-color: #005fa3; /* Color de fondo del botón de ordenar al pasar el ratón */
   }
   
+
   .bg-red { background-color: #c21d1d; }
   .bg-green { background-color: #22a422; }
   .bg-black { background-color: #000000; color: #ffffff; }
+
+.viajes-hoy, .lista-viajes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.viajes-hoy > b {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.8em;
+    height: 1.8em;
+    margin-right: 3px;
+    border-radius: 50%;
+    background: #101523;
+    color: white;
+    box-shadow: inset 0 0 0 1px #ffffff55;
+}
+
+.lista-viajes {
+    flex-wrap: wrap;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.etiqueta-viaje {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 88%);
+    color: #121926;
+    line-height: 1.2;
+}
+
+.viajes-hoy .etiqueta-viaje { white-space: nowrap; }
+.viaje-sur { background: #ffe151; }
+.viaje-medios { background: #54f0eb; }
+.viaje-pendiente { background: #d7c6ff; }
+#informacionTabla .lista-viajes {
+    flex-direction: column;
+    align-items: flex-start;
+}
+.viajes-hoy .viaje-pendiente { white-space: normal; }
+#avisoMedios { text-align: center; color: #ffe151; }
+
+#tablaLicenciasHoy td:first-child { width: 22%; }
+
+@media (max-width: 768px) {
+    #tablaLicenciasHoy, #informacionTabla {
+        width: calc(100% - 12px);
+    }
+
+    #tablaLicenciasHoy :is(th, td), #informacionTabla :is(th, td) {
+        padding: 6px;
+    }
+
+    #tablaLicenciasHoy td:first-child { width: 32%; }
+    .lista-viajes { gap: 4px; }
+    .etiqueta-viaje { padding: 5px 6px; }
+}
+  
